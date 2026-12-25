@@ -1,0 +1,7 @@
+Runtime components and upstream sources
+Python 3.11 https://www.python.org/downloads/ (see runtime/python/LICENSE.txt)
+Pillow https://github.com/python-pillow/Pillow (see runtime/python/Pillow)
+FFmpeg https://ffmpeg.org/ and https://www.gyan.dev/ffmpeg/builds/ (run runtime/ffmpeg.exe -L for license details)
+llama.cpp b13494 https://github.com/ggml-org/llama.cpp/releases/tag/b13494
+egui / eframe https://github.com/emilk/egui
+Inno Setup https://jrsoftware.org/isinfo.php

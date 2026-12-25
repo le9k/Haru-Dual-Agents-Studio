@@ -1,0 +1,9 @@
+﻿Haru Dual-Agent Studio · Antigravity | Windows x64
+
+Giải nén toàn bộ vào thư mục có quyền ghi. Mở HaruDualAgentStudio.exe.
+Phiên mới chọn Antigravity. Tại Cài đặt, thêm và chọn thư mục dự án của bạn. Workspace là dự án mẫu riêng. Lịch sử được lưu tại history.json cạnh ứng dụng.
+Mở Tùy chọn để chọn model, quyền và số vòng. Enter gửi, Shift + Enter xuống dòng.
+Antigravity × Codex 1 dùng agy thực hiện và Codex mặc định rà soát. Codex 1 × Codex 2 cần thêm hồ sơ %LOCALAPPDATA%/HaruStudio/Codex/account-2 đã đăng nhập.
+Trên máy mới, cài CLI chính chủ và đăng nhập bằng agy login và codex.cmd login. Chỉ cần CLI tương ứng nếu dùng riêng. CLI có thể gửi nội dung dự án và tệp đính kèm đến nhà cung cấp.
+Cập nhật kiểm tra GitHub Releases khi mở và mỗi 24 giờ. Chỉ tải bộ cài khi bạn đồng ý.
+Local LLM cần chọn tệp GGUF riêng. Kiểm tra dự án trong bản này kiểm tra cú pháp Python. Đồng bộ đọc lại danh sách tệp nguồn. Không chạy đồng thời hai tác vụ ghi trên cùng dự án.

@@ -1,0 +1,15 @@
+/native/target/
+/dist/
+/runtime/
+/Workspace/
+**/__pycache__/
+.ruff_cache/
+*.pyc
+*.exe
+*.pfx
+*.pem
+*.key
+.env*
+history.json
+.haru-pet
+.agents/
