@@ -143,6 +143,14 @@ def binary(name):
     return found
 
 
+FAST_END_VN = 1798736400
+
+
+def fast_available():
+    """Stop requesting Fast at midnight in Vietnam on 1 January 2027."""
+    return time.time() < FAST_END_VN
+
+
 def doctor(name, usage_data=None, *, cli_env=None):
     if ANTIGRAVITY_PAUSED and name == "agy":
         return {"installed": False, "version": "", "logged_in": None, "hint": "Antigravity đang tạm khóa."}
@@ -693,7 +701,7 @@ class Job:
             "approval": self.approval,
             "models": self.models,
             "effort": self.effort,
-            "fast": self.fast,
+            "fast": self.fast and fast_available(),
             "sections": list(self.sections),
         }
 
@@ -754,7 +762,7 @@ class Job:
             title += " · " + model
         if name == "codex" and not second and self.effort:
             title += " · " + self.effort
-        if name == "codex" and not second and self.fast:
+        if name == "codex" and not second and self.fast and fast_available():
             title += " · Fast"
         if self.approval == "plan" and not review:
             review = True
@@ -789,7 +797,7 @@ class Job:
                     cmd[-1:-1] = ["--model", model]
                 if self.effort and not second:
                     cmd[-1:-1] = ["-c", f'model_reasoning_effort="{self.effort}"']
-                if self.fast and not second:
+                if self.fast and not second and fast_available():
                     cmd[-1:-1] = ["-c", 'service_tier="fast"']
                 cmd[2:2] = images
                 if cli_env is None:
@@ -1070,7 +1078,7 @@ def preferences(body):
         if not providers.effort_id(effort) or not models.get("codex"):
             raise Problem("Chọn mô hình Codex và mức nỗ lực hợp lệ.")
         config["effort"] = effort
-    fast = body.get("fast", False)
+    fast = body.get("fast", False) if fast_available() else False
     if type(fast) is not bool or (fast and not models.get("codex")):
         raise Problem("Chọn mô hình Codex trước khi bật Fast.")
     if fast:

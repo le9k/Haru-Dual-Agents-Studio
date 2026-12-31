@@ -16,6 +16,14 @@ def release(v):
 
 
 class UpdateTest(unittest.TestCase):
+    def test_fast_expiry_vietnam_midnight(self):
+        import app
+
+        saved = {"fast": True, "models": {"codex": "one"}}
+        for instant, expected in [(1798736399, True), (1798736400, False), (1798736401, False)]:
+            with patch.object(app.time, "time", return_value=instant):
+                self.assertEqual(app.preferences(saved).get("fast", False), expected)
+
     def test_skip_private_editions(self):
         item = release("2.0.0")
         item["tag_name"] = "base-v2.0.0"

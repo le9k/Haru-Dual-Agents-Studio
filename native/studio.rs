@@ -306,6 +306,10 @@ impl State {
     }
 }
 
+fn fast_available(epoch: u64) -> bool {
+    (1..1_798_736_400).contains(&epoch)
+}
+
 fn restored_mode(name: &str) -> usize {
     modes()
         .iter()
@@ -549,7 +553,7 @@ impl Studio {
                     }
                     self.models = cfg.models.clone();
                     self.effort = cfg.effort.clone();
-                    self.fast = cfg.fast;
+                    self.fast = cfg.fast && fast_available(controls::epoch());
                     self.approval = POLICY.iter().position(|p| p.0 == cfg.approval).unwrap_or(1);
                     self.rounds = cfg.rounds.clamp(1, 2);
                 }
@@ -914,12 +918,14 @@ impl Studio {
                 self.models.entry("codex".to_owned()).or_default(),
                 &mut self.effort,
             );
-            controls::fast_picker(
-                ui,
-                self.status.get("codex"),
-                self.models.entry("codex".to_owned()).or_default(),
-                &mut self.fast,
-            );
+            if fast_available(controls::epoch()) {
+                controls::fast_picker(
+                    ui,
+                    self.status.get("codex"),
+                    self.models.entry("codex".to_owned()).or_default(),
+                    &mut self.fast,
+                );
+            }
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             ui.add_enabled_ui(self.mode != 2, |ui| {
@@ -1516,6 +1522,9 @@ impl Studio {
 impl eframe::App for Studio {
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
         self.update_data(ctx);
+        if !fast_available(controls::epoch()) {
+            self.fast = false;
+        }
         if ctx.input(|i| i.viewport().close_requested())
             && self.state.job.is_some()
             && !self.quitting
@@ -1660,6 +1669,12 @@ mod tests {
         assert_eq!(restored_mode("collaborate"), 3);
         assert_eq!(restored_mode("review"), 2);
         assert_eq!(restored_mode("local"), 4);
+    }
+    #[test]
+    fn fast_ends_at_vietnam_midnight() {
+        assert!(fast_available(1_798_736_399));
+        assert!(!fast_available(1_798_736_400));
+        assert!(!fast_available(1_798_736_401));
     }
     #[test]
     fn studio_modes() {

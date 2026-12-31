@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 REPO = "le9k/Haru-Dual-Agents-Studio"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 CERT_SHA256 = "67019920C7003CE31A3E63C70270C23ECC0071F33F7EF9F2FE45B0E479641762"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 VERIFY = r"""
