@@ -33,6 +33,6 @@ python package_studio.py
 python build_setup.py
 ~~~
 
-The **Cập nhật** button checks stable GitHub Releases on launch, every 24 hours and on demand. A commit alone does not trigger installation. Each update needs a newer vX.Y.Z tag, a matching Haru-Studio-Antigravity-X.Y.Z-Setup-x64.exe and its .sig file. The updater verifies the signed filename and SHA-256 digest using the pinned publisher certificate before opening the installer. The certificate is self-signed. Windows may warn that the publisher is untrusted.
+The **Cập nhật** button checks stable GitHub Releases on launch, every 24 hours and on demand. From v1.1.2, Studio automatically downloads and verifies newer signed installers under %LOCALAPPDATA%/HaruStudio/Updates. Select **Mở bộ cài** to verify again and launch the installer. Versions through v1.1.1 require a manual download via **Tải và mở bộ cài**. Each update needs a newer vX.Y.Z tag, a matching Haru-Studio-Antigravity-X.Y.Z-Setup-x64.exe and its .sig file. The updater verifies the signed filename and SHA-256 digest using the pinned publisher certificate before opening the installer. The certificate is self-signed. Windows may warn that the publisher is untrusted.
 
 The initial v1.1.0 tag predates this source import. Use the source snapshot attached to the release or check out main. The public tree includes standalone build adjustments and omits private tooling and signing keys.

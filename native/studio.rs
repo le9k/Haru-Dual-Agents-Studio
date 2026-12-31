@@ -492,9 +492,9 @@ impl Studio {
         self.update_busy = true;
         self.next_update = Instant::now() + Duration::from_secs(24 * 3600);
         self.update_status.message = if install {
-            "Đang tải và xác minh chữ ký…"
+            "Đang xác minh lại bộ cài…"
         } else {
-            "Đang kiểm tra GitHub Releases…"
+            "Đang kiểm tra và tự tải nếu có bản mới…"
         }
         .into();
         let mut req = json!({"op":"update"});
@@ -1459,7 +1459,7 @@ impl Studio {
                 } else {
                     390.
                 });
-                let update_text=format!("Haru Studio · {}   v{}\nle9k/Haru-Dual-Agents-Studio\n\n{}\n\nKiểm tra khi mở và mỗi 24 giờ. Chỉ tải khi bạn đồng ý. Hãy lưu bản nháp trước khi cài.",if EXTENDED {"Antigravity"} else {"Base cá nhân"},env!("CARGO_PKG_VERSION"),self.update_status.message);
+                let update_text=format!("Haru Studio · {}   v{}\nle9k/Haru-Dual-Agents-Studio\n\n{}\n\nKiểm tra khi mở và mỗi 24 giờ. Tự tải và xác minh bản mới. Chỉ mở bộ cài khi bạn đồng ý.",if EXTENDED {"Antigravity"} else {"Base cá nhân"},env!("CARGO_PKG_VERSION"),self.update_status.message);
                 let (heading, content) = match &view {
                     Popup::Update=>("Cập nhật Studio",update_text.as_str()),
                     Popup::Decision(_,preview)=>("Duyệt thay đổi trước khi ghi",preview.text.as_str()),
@@ -1488,7 +1488,7 @@ impl Studio {
                                 if ui.button("Kiểm tra lại").clicked(){self.check_updates(false);}
                                 if !self.update_status.version.is_empty() && ui.add_enabled(
                                     !self.update_busy && self.state.job.is_none() && !self.pending && self.drafts.values().all(|s|s.trim().is_empty()),
-                                    Button::new("Tải và mở bộ cài").fill(PURPLE)
+                                    Button::new("Mở bộ cài").fill(PURPLE)
                                 ).on_disabled_hover_text("Gửi hoặc lưu và xóa bản nháp, đợi tác vụ hoàn tất.").clicked(){self.check_updates(true);}
                             }
                         }

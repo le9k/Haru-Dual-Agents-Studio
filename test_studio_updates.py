@@ -1,6 +1,7 @@
 """Offline release selection and fail-closed update tests."""
 
 import json
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -28,6 +29,26 @@ class UpdateTest(unittest.TestCase):
         item = release("2.0.0")
         item["tag_name"] = "base-v2.0.0"
         self.assertFalse(updates.newest([item]))
+
+    def test_prefetch_cache_and_reverification(self):
+        def fetch(url, target, limit):
+            target.write_bytes(b"test")
+
+        with tempfile.TemporaryDirectory() as temp, patch.dict("os.environ", LOCALAPPDATA=temp), \
+                patch.object(updates, "check", return_value="2.0.0"), \
+                patch.object(updates, "github", side_effect=fetch) as network, \
+                patch.object(updates, "verify") as verify, patch.object(updates.subprocess, "Popen") as launch:
+            self.assertEqual(updates.prefetch(), "2.0.0")
+            self.assertEqual(network.call_count, 2)
+            self.assertEqual(verify.call_count, 1)
+            updates.download("2.0.0")
+            self.assertEqual(network.call_count, 2)
+            self.assertEqual(verify.call_count, 2)
+            verify.side_effect = updates.UpdateError("invalid")
+            with self.assertRaises(updates.UpdateError):
+                updates.prefetch()
+            self.assertEqual(network.call_count, 4)
+            launch.assert_not_called()
 
     def test_no_release_or_older(self):
         self.assertEqual(updates.newest([]), "")

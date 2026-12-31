@@ -1664,8 +1664,8 @@ def desktop_bridge(studio, source, output):
     def update(value):
         try:
             if value is None:
-                latest = studio_updates.check()
-                message = f"Có phiên bản v{latest}." if latest else "Chưa có bản phát hành mới hơn."
+                latest = studio_updates.prefetch()
+                message = f"Đã tải và xác minh v{latest}. Sẵn sàng cài đặt." if latest else "Chưa có bản phát hành mới hơn."
                 send({"update": {"message": message, "version": latest}})
             else:
                 path = studio_updates.download(value)

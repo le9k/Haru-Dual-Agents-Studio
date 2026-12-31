@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 
 REPO = "le9k/Haru-Dual-Agents-Studio"
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 CERT_SHA256 = "67019920C7003CE31A3E63C70270C23ECC0071F33F7EF9F2FE45B0E479641762"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 VERIFY = r"""
@@ -102,12 +102,30 @@ def verify(path):
         raise UpdateError("Không xác minh được chữ ký của le9k. Đã chặn bộ cài.")
 
 
+def prefetch():
+    """Download a verified stable update without launching the installer."""
+    latest = check()
+    if latest:
+        download(latest)
+    return latest
+
+
 def download(value):
     if version(value) <= version(VERSION) or check() != value:
         raise UpdateError("Bản phát hành đã thay đổi. Hãy kiểm tra lại.")
     name = filename(value)
     root = Path(os.environ["LOCALAPPDATA"]) / "HaruStudio/Updates"
     root.mkdir(parents=True, exist_ok=True)
+    for cached in root.glob("tmp*/" + name):
+        if cached.is_symlink() or cached.parent.is_symlink() or not cached.is_file():
+            continue
+        if not cached.with_suffix(".exe.sig").is_file():
+            continue
+        try:
+            verify(cached)
+        except UpdateError:
+            continue
+        return cached
     folder = Path(tempfile.mkdtemp(dir=root))
     try:
         url = f"https://github.com/{REPO}/releases/download/v{value}/{name}"
